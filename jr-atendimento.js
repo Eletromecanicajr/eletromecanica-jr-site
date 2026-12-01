@@ -130,3 +130,26 @@ function initHome(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initHome,{once:true});else initHome();
 })();
+
+/* JR — preço público da instalação padrão de climatização */
+(function () {
+  "use strict";
+  function mostrarPrecoClimatizacao() {
+    const heading = Array.from(document.querySelectorAll(".service-content h3")).find(function (el) {
+      return el.textContent.trim() === "Ar-condicionado inverter";
+    });
+    if (!heading) return;
+    const content = heading.closest(".service-content");
+    if (!content || content.querySelector("[data-jr-preco-climatizacao]")) return;
+    const price = document.createElement("p");
+    price.setAttribute("data-jr-preco-climatizacao", "650");
+    price.style.margin = "0.65rem 0";
+    const amount = document.createElement("strong");
+    amount.textContent = "Instalação padrão: R$ 650,00";
+    price.append(amount, document.createElement("br"), document.createTextNode("Split de 7.000, 9.000 e 12.000 BTU/h. Serviços e materiais extras à parte."));
+    const description = content.querySelector("p");
+    if (description) description.after(price); else heading.after(price);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mostrarPrecoClimatizacao, {once: true});
+  else mostrarPrecoClimatizacao();
+})();
