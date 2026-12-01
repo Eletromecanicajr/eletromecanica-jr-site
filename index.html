@@ -1,23 +1,37 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
 <!-- JR: abertura da página inicial no topo em dispositivos móveis -->
 <script id="jr-mobile-initial-top">
 (function(){
-  if(!matchMedia('(max-width: 900px) and (pointer: coarse)').matches || location.hash) return;
+  if(location.hash || !window.matchMedia('(max-width: 900px), (pointer: coarse) and (hover: none)').matches) return;
   var nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
   if(nav && nav.type==='back_forward') return;
+  var root=document.documentElement, active=true, raf=0, timer=0;
+  var events=['touchstart','pointerdown','wheel','keydown'];
+  var previous=history.scrollRestoration;
   if('scrollRestoration' in history) history.scrollRestoration='manual';
-  var active=true, events=['touchstart','pointerdown','wheel','keydown'];
-  function stop(){active=false;events.forEach(function(e){window.removeEventListener(e,stop,true);});}
+  root.classList.add('jr-initial-top');
+  function stop(){
+    if(!active)return; active=false;
+    cancelAnimationFrame(raf);clearTimeout(timer);
+    root.classList.remove('jr-initial-top');
+    events.forEach(function(e){window.removeEventListener(e,stop,true);});
+    window.removeEventListener('hashchange',stop);
+    if('scrollRestoration' in history) history.scrollRestoration=previous;
+  }
+  function top(){if(!active)return;if(location.hash){stop();return;}window.scrollTo(0,0);}
+  function tick(){if(!active)return;top();if(active)raf=requestAnimationFrame(tick);}
   events.forEach(function(e){window.addEventListener(e,stop,{capture:true,passive:true});});
-  function top(){if(!active||location.hash)return;var el=document.documentElement, old=el.style.scrollBehavior;el.style.scrollBehavior='auto';window.scrollTo(0,0);el.style.scrollBehavior=old;}
-  top();document.addEventListener('DOMContentLoaded',top,{once:true});
-  window.addEventListener('pageshow',function(e){if(!e.persisted)top();},{once:true});
-  window.addEventListener('load',function(){top();requestAnimationFrame(function(){top();stop();});},{once:true});
-  setTimeout(stop,2500);
+  window.addEventListener('hashchange',stop);
+  document.addEventListener('DOMContentLoaded',top,{once:true});
+  window.addEventListener('pageshow',function(e){if(e.persisted)stop();else top();},{once:true});
+  window.addEventListener('load',function(){if(!active)return;clearTimeout(timer);timer=setTimeout(stop,700);},{once:true});
+  timer=setTimeout(stop,4500);tick();
 })();
 </script>
+<style>html.jr-initial-top{scroll-behavior:auto!important;overflow-anchor:none!important}html.jr-initial-top body{overflow-anchor:none!important}</style>
 
 
 <!-- JR: medicao limitada por padrao; cookies somente por escolha explicita -->
@@ -57,7 +71,7 @@
 </script>
 
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  
   <meta name="theme-color" content="#071525" />
   <meta name="description" content="Eletromecânica JR em Campo Verde, MT: automação industrial, manutenção, inversores de frequência, robótica, projetos elétricos e mecânicos, eletrônica industrial e climatização." />
   <meta property="og:type" content="website" />
@@ -530,7 +544,7 @@ if ('IntersectionObserver' in window) {
 </script>
 
 <script src="jr-atendimento.js?v=20261125-gaveta2" defer></script>
-<script src="jr-weather.js?v=20261127-3-resultados" defer></script>
+<script src="jr-weather.js?v=20261201-mapa-clima" defer></script>
 
 <script>
 (function(){var link=document.querySelector('.jr-back-top');if(!link)return;link.addEventListener('click',function(e){e.preventDefault();var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;try{window.scrollTo({top:0,left:0,behavior:reduced?'instant':'smooth'});}catch(err){window.scrollTo(0,0);}});})();
