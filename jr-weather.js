@@ -44,6 +44,7 @@ css.textContent=`
 #jr-weather-panel a{color:#91d9ff;text-decoration:underline}
 #jr-weather-panel #jw-results{display:grid;gap:5px;margin-top:7px}
 #jr-weather-panel #jw-status{margin-top:9px;font-size:12px;color:#f6d77f;min-height:1em}
+@media(min-width:1024px){.jr-credibilidade .jr-cred-wrap{flex-wrap:nowrap;gap:clamp(10px,1.5vw,24px)}.jr-credibilidade #jr-weather{flex:0 0 auto;position:static}.jr-credibilidade #jr-weather-launch{white-space:nowrap}}
 @media(max-width:480px){#jr-weather-launch{padding:7px 10px;font-size:12px;min-height:38px}#jr-weather-panel .jw-days{grid-template-columns:repeat(4,minmax(0,1fr))}}
 `;
 document.head.append(css);
@@ -167,7 +168,9 @@ function locate(){
 }
 $("jw-location").addEventListener("click",locate);
 const nav=$("mainNav");if(nav){const a=document.createElement("a");a.href="#jr-weather-panel";a.className="nav-link";a.textContent="Clima e Tempo";a.addEventListener("click",e=>{e.preventDefault();const toggle=$("menuToggle");if(toggle?.getAttribute("aria-expanded")==="true")toggle.click();open()});const contact=nav.querySelector('a[href="#contato"]');nav.insertBefore(a,contact||null)}
-function place(){const music=$("jr-yt-launcher"),musicPanel=$("jr-yt-panel");root.hidden=!!(musicPanel&&!musicPanel.hidden);if(music){const r=music.getBoundingClientRect();root.style.bottom=Math.max(12,window.innerHeight-r.top+9)+"px"}}
+const desktop=window.matchMedia("(min-width: 1024px)");
+const cred=document.querySelector(".jr-credibilidade .jr-cred-wrap");
+function place(){const music=$("jr-yt-launcher"),musicPanel=$("jr-yt-panel");if(desktop.matches&&cred){if(root.parentNode!==cred)cred.append(root);root.hidden=false;root.style.position="static";root.style.bottom="";return}if(root.parentNode!==document.body)document.body.append(root);root.style.position="";root.hidden=!!(musicPanel&&!musicPanel.hidden);if(music){const r=music.getBoundingClientRect();root.style.bottom=Math.max(12,window.innerHeight-r.top+9)+"px"}}
 place();window.addEventListener("resize",place);if(window.visualViewport)window.visualViewport.addEventListener("resize",place);if(window.ResizeObserver&&$("jr-yt-launcher"))new ResizeObserver(place).observe($("jr-yt-launcher"));if(window.MutationObserver&&$("jr-yt-panel"))new MutationObserver(place).observe($("jr-yt-panel"),{attributes:true,attributeFilter:["hidden"]});
 })();
 
