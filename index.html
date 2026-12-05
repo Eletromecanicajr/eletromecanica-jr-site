@@ -304,6 +304,32 @@
 .site-header .header-inner>.nav.open{max-height:calc(100dvh - 86px);overflow-y:auto}
 }
 </style>
+<style id="jr-web-001-review">
+/* JR-WEB-001: preservar acesso aos controles e efeitos decorativos. */
+html{scroll-padding-top:145px}
+.site-header .header-inner>.brand{min-width:0}
+.site-header .brand-name{min-width:0;white-space:normal}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.03fr)}
+.hero-copy{min-width:0;z-index:3}
+.hero-actions .btn{max-width:100%;white-space:normal}
+.hero-art{z-index:0}
+.hero-art-frame .hero-art-lines,.hero-art-frame .jr-circuit-pulses{pointer-events:none}
+.hero-art-frame .jr-circuit-pulses{z-index:5}
+.hero-art-frame .jr-circuit-pulses .jr-pulse{stroke-dasharray:8 92;stroke-dashoffset:0}
+@media(max-width:1400px){
+ html{scroll-padding-top:96px}
+ .site-header .header-inner>.nav.open{max-height:calc(100vh - 86px);max-height:calc(100dvh - 86px);overscroll-behavior:contain}
+}
+@media(max-width:700px){
+ html{scroll-padding-top:85px}
+ .site-header .header-inner>.nav.open{max-height:calc(100vh - 75px);max-height:calc(100dvh - 75px)}
+ .site-header .brand-name small{overflow-wrap:anywhere}
+ .hero-actions .btn{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-art-frame .jr-circuit-pulses .jr-pulse{animation:none!important;opacity:.35}
+}
+</style>
 </head>
 <body id="jr-page-top">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
