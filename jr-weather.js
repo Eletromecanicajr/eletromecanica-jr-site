@@ -344,6 +344,20 @@ function init(){
  section.innerHTML='<h2 style="font-size:clamp(18px,4vw,27px);color:#f7be40;margin:0 0 10px">Clima na nossa região de atendimento</h2><div class="jr-map-weather-art">'+markup+'</div><p role="status" style="font-size:12px;margin:8px 0" id="jr-map-weather-status">Consultando temperaturas…</p><p style="font-size:11px;margin:4px 0">Estimativas meteorológicas: <a href="https://www.met.no/en" style="text-decoration:underline" target="_blank" rel="noopener">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" style="text-decoration:underline" target="_blank" rel="noopener">CC BY 4.0</a>. Coordenadas aproximadas dos municípios.</p>';
  const map=section.querySelector('svg');map.style.cssText='width:100%;height:auto;display:block;margin:auto';
  if(old)old.replaceWith(section);else{const contact=document.getElementById('contato');if(contact)contact.before(section);else (document.querySelector('main')||document.body).append(section);}
+ const cred=document.querySelector('.jr-credibilidade');
+ const heading=section.querySelector('h2');
+ if(cred&&heading){
+  const marker=document.createComment('JR original credibility position');
+  cred.before(marker);
+  const row=document.createElement('div');row.className='jr-map-heading-row';
+  heading.before(row);row.append(heading);
+  const style=document.createElement('style');
+  style.textContent=`@media(min-width:1024px){#jr-map-weather{position:relative}#jr-map-weather .jr-map-heading-row{display:flex;align-items:center;justify-content:center;gap:24px;width:min(1320px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%);margin-bottom:10px;box-sizing:border-box}#jr-map-weather .jr-map-heading-row>.jr-credibilidade{flex:1 1 60%;background:transparent;border:0;min-width:0}#jr-map-weather .jr-cred-wrap{padding:8px 0;gap:clamp(10px,1.4vw,24px);flex-wrap:nowrap}#jr-map-weather .jr-cred-num{font-size:clamp(24px,2.6vw,39px)}#jr-map-weather .jr-cred-desc{font-size:clamp(11px,1vw,13px)}#jr-map-weather .jr-map-heading-row>h2{flex:0 1 38%;margin:0!important;text-align:center}}`;
+  document.head.append(style);
+  const mq=window.matchMedia('(min-width:1024px)');
+  function alignCred(){if(mq.matches){if(cred.parentNode!==row)row.prepend(cred);}else if(cred.parentNode===row){marker.after(cred);}}
+  alignCred();if(mq.addEventListener)mq.addEventListener('change',alignCred);else mq.addListener(alignCred);
+ }
  const labels=[...section.querySelectorAll('[data-jr-city]')], status=section.querySelector('#jr-map-weather-status');
  let busy=false,last=0;const key='jr-map-weather-v1';
  function read(){try{return JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){return null}}
