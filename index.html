@@ -309,7 +309,11 @@
 .site-header .header-inner>.nav.open{max-height:calc(100dvh - 86px);overflow-y:auto}
 }
 </style>
-</head>
+<style>#jr-radio-launch{position:relative;overflow:visible}
+#jr-radio-launch[data-ondas]::before,#jr-radio-launch[data-ondas]::after{content:"";position:absolute;pointer-events:none;bottom:100%;left:50%;width:32px;height:16px;border-radius:50%;border-top:2px solid #89ebff;filter:drop-shadow(0 0 3px #00baff);transform-origin:center bottom;animation:jrSom 1.8s ease-out infinite}
+#jr-radio-launch[data-ondas]::after{animation-delay:-.9s}
+@keyframes jrSom{0%{opacity:0;transform:translate(-50%,12px) scale(.45)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px) scale(1.45)}}
+@media(prefers-reduced-motion:reduce){#jr-radio-launch[data-ondas]::before,#jr-radio-launch[data-ondas]::after{animation:none;transform:translate(-50%,6px)}#jr-radio-launch[data-ondas]::after{transform:translate(-50%,0) scale(1.2)}}</style></head>
 <body id="jr-page-top">
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header" id="inicio"><div class="container header-inner">
@@ -609,5 +613,14 @@ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoun
 </script>
 
 
-</body>
+<script>(()=>{
+ const a=document.getElementById('jr-radio-audio'),b=document.getElementById('jr-radio-launch');
+ if(!a||!b)return;
+ let playing=!a.paused&&a.readyState>=3;
+ const sync=()=>b.toggleAttribute('data-ondas',playing&&!a.paused&&!a.ended&&!a.muted&&a.volume>0&&!a.error);
+ a.addEventListener('playing',()=>{playing=true;sync()});
+ for(const e of ['waiting','pause','ended','error','emptied','loadstart','seeking'])a.addEventListener(e,()=>{playing=false;sync()});
+ a.addEventListener('volumechange',sync);
+ sync();
+})();</script></body>
 </html>
