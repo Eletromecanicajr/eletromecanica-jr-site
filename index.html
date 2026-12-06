@@ -609,5 +609,30 @@ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoun
 </script>
 
 
+<style>
+#jr-radio-launch.jr-sounding{position:relative}
+#jr-radio-launch.jr-sounding::before,#jr-radio-launch.jr-sounding::after{
+ content:"";position:absolute;inset:-2px;border:1.5px solid #79eaff;border-radius:12px;
+ box-shadow:0 0 6px #36caff;pointer-events:none;animation:jrSoundWave 2s ease-out infinite
+}
+#jr-radio-launch.jr-sounding::after{animation-delay:-1s}
+@keyframes jrSoundWave{from{inset:-2px;opacity:.9}to{inset:-17px;border-radius:27px;opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ #jr-radio-launch.jr-sounding::before{animation:none;inset:-4px}
+ #jr-radio-launch.jr-sounding::after{display:none}
+}
+</style>
+<script>
+(()=>{
+ const a=document.getElementById('jr-radio-audio'),b=document.getElementById('jr-radio-launch');
+ if(!a||!b)return;
+ let playing=!a.paused&&a.readyState>=3;
+ const sync=()=>b.classList.toggle('jr-sounding',playing&&!a.paused&&!a.ended&&!a.muted&&a.volume>0&&!a.error);
+ a.addEventListener('playing',()=>{playing=true;sync()});
+ for(const event of ['pause','waiting','ended','error','emptied','abort'])a.addEventListener(event,()=>{playing=false;sync()});
+ a.addEventListener('volumechange',sync);
+ sync();
+})();
+</script>
 </body>
 </html>
