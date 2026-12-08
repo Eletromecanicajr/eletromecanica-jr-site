@@ -383,11 +383,9 @@ function draw(){
  c.fillStyle='#ffca57';for(let [X,Y] of [[x,y],[u,v],[b*b*x+2*b*f*s*98+f*f*u,b*b*y+2*b*f*h*119+f*f*v]]){c.shadowBlur=14;c.shadowColor='#ffb323';c.beginPath();c.arc(X,Y,3.6,0,7);c.fill()}c.shadowBlur=0;c.fillStyle='#e0f6ff';c.font='600 15px system-ui';c.textAlign=s>0?'left':'right';c.fillText(label,u+s*10,v+5)
  });
  }
-let last=-Infinity;
-function frame(now){
- id=requestAnimationFrame(frame);
- if(now-last<32)return;
- last=now;
+function frame(){
+ if(document.hidden)return;
+ const now=performance.now();
  for(const canvas of document.querySelectorAll('#jrPlanet canvas')){
  if(!canvas.getClientRects().length)continue;
  c=canvas.getContext('2d');
@@ -398,9 +396,10 @@ function frame(now){
  }
 }
 function start(){
- cancelAnimationFrame(id);
- last=-Infinity;
- frame(performance.now());
+ clearInterval(id);
+ if(document.hidden)return;
+ id=setInterval(frame,33);
+ frame();
 }
 window.addEventListener('pageshow',start);
 document.addEventListener('visibilitychange',start);
