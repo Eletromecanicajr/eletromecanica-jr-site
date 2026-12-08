@@ -339,7 +339,48 @@
       </nav>
       <a class="btn btn-gold header-cta" href="#contato"><svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9 9 0 0 1-4-.8L3 21l1.8-5a9 9 0 1 1 16.2-4.5Z"/></svg> Solicitar orçamento</a>
       <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mainNav" aria-expanded="false" id="menuToggle"><span></span><span></span><span></span></button>
-  </div></header>
+  </div></header><style>
+#jrPlanet{display:none}
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+#jrPlanet{display:flex;align-items:center;justify-content:center;gap:3vw;position:relative;margin:auto;width:88%;color:white;text-align:left}
+#jrPlanet canvas{width:min(42vw,490px);height:auto}
+#jrPlanet strong{display:block;font:800 clamp(30px,3vw,52px)/1.12 system-ui;letter-spacing:-.04em}
+#jrPlanet p{font:500 17px/1.5 system-ui;max-width:440px;margin:12px 0;color:#d4edff}
+#jrPlanet button{background:transparent;border:0;color:#94dfff;cursor:pointer;padding:5px}
+}</style>
+<div id="jrPlanet"><canvas width="980" height="540" aria-label="Terra conectada por sensores, automação, robótica e gestão"></canvas><div><strong>Chega de <span style="color:#ffbf42">mais do mesmo.</span></strong><p>A JR conecta máquinas, sensores e sistemas de gestão para sua equipe antecipar falhas e reduzir paradas na produção.</p><button type="button">Pausar animação</button></div></div>
+<script>
+(()=>{
+const box=document.querySelector('#jrPlanet'),c=box.querySelector('canvas').getContext('2d'),btn=box.querySelector('button');
+let paused=matchMedia('(prefers-reduced-motion:reduce)').matches,id,t=0,points=[];
+function draw(){
+ const D=Math.PI/180;
+ if(!points.length){
+ const mask=atob('AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHwAPvAAAAAAAAAAAAAAAAAAAAAAAADPfv///4AAAAAagAEAAAAAAAAAAAAACHvD///8AAPAAAAAAPAAAAAAAAAAAAwADw////4AAIAAAAAIHAAAAAAAAAAAAuC/AB///AAAAAAMAA//AAcgAAAAAAA7I9/AB//oAAAAABAB///zgAAAAgBgAAfw3/gB/+gAAAAAEHa///+/9gBAA//r+dtynAP/4AAAf8CHsf///////8OB//////4PB/4AAAH/+v/3////////wMf/////9H4D4A+AA+ev///////////AA//////gBQHgAAAPn////////////8AH9f///4B4AOAAAA+f//////////y8AAHgH///gH0AAAACG4/////////+AMAAAEAL///gP4AAAAYDH/////////gDgAAAAAf///5/4AAADggf////////+AOAAAAAAf///3/wAAAbH//////////9AgAAAAAA//////AAAAN///////////0AAAAAAABf////GAAAAf///////////AAAAAAAAD////8EAAAB///vv//////5AAAAAAAAP////YAAAAH9/F8///////AAAAAAAAA////4AAAAH8Z8Dz//////44AAAAAAAD///+AAAAAPCb3/n/////+AAAAAAAAAP///wAAAAB8Il/8f////4QIAAAAAAAAf///AAAAABg0X/5/////5jAAAAAAAAA///8AAAAAH+Ai///////E8AAAAAAAAB///AAAAAA/8AD//////8GAAAAAAAAAD//4AAAAAH/+9///////4AAAAAAAAAAD/AQAAAAAf//9/f/////gAAAAAAAAAAX4BAAAAAH///7+f////8AAAAAAAAAAAvgAAAAAAf///n8B////gAAAAAAAAAAAeAQAAAAD////f/D///8gAAAAAAAAAAB4YQAAAAf///+/4H+P8AAAAAAAAAAAADzAMAAAA////5/gHwfoAAAAAAAAAAAAD8AAAAAD////34AeBfAgAAAAAAAAAAAA8AAAAAf////eABwB8CAAAAAAAAAAAAAwAAAAA////+gAHAH4IAAAAAAAAAAAABBwAAAD////8wAMATAIAAAAAAAAAAAACv8AAAH////+AAgBIAAAAAAAAAAAAAAB/4AAAP////4AAgAACAAAAAAAAAAAAAH/8AAAYH///AAAAsGAAAAAAAAAAAAAAf/wAAAAH//4AAABQ4AAAAAAAAAAAAAD//gAAAAf//AAAAHPoAAAAAAAAAAAAAP/9gAAAD//4AAAAMeBgAAAAAAAAAAAA///wAAAH//AAAAAZ0K4AAAAAAAAAAAH///wAAAP/8AAAAAgAB4AAAAAAAAAAAP///gAAA//wAAAAB4AHggAAAAAAAAAAf//8AAAB//AAAAAAIgNAgAAAAAAAAAB///gAAAH/8AAAAAAAAAAAAAAAAAAAAD//+AAAA//wgAAAAABxAAAAAAAAAAAAP//wAAAD//CAAAAAAfGAEAAAAAAAAAAP//AAAAP/44AAAAAH/4AAAAAAAAAAAAf/8AAAA//DgAAAAAf/gAAAAAAAAAAAB//wAAAB/8MAAAAAP//gIAAAAAAAAAAH/8AAAAH/wwAAAAB//+AAAAAAAAAAAAf/AAAAAf+DAAAAAH//8AAAAAAAAAAAB/8AAAAA/wAAAAAAf//4AAAAAAAAAAAP/gAAAAD/AAAAAAB///gAAAAAAAAAAA/8AAAAAH4AAAAAAD//+AAAAAAAAAAAD/wAAAAAfAAAAAAAPB/wAAAAAAAAAAAP4AAAAAAAAAAAAAAgD+AAAAAAAAAAAB/wAAAAAAAAAAAAAAAD4AEAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAYAAAAAAAAAegAAAAAAAAAAAAAAAAMADAAAAAAAAAA8AAAAAAAAAAAAAAAAAQAYAAAAAAAAAHgAAAAAAAAAAAAAAAAAADAAAAAAAAAAeAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAACAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAA8AAf/8d/AAAAAAAAAAAACQAAAAAAAI//4f/////8AAAAAAAAAAAvgAAACH/////P///////wAAAAAAAcMCPAAAB//////7////////gAAAAP/wP//wAAAf//////////////gAAAB//////AAAD///////////////+AAAI//////gwBwf///////////////4AAAAf//////AAL////////////////AABCP///////3//////////////////wA/8////////////////////////////D/////////////////////////////8P/////////////////////////////w');
+ for(let j=0;j<90;j++)for(let i=0;i<180;i++){
+ let land=mask.charCodeAt(j*23+(i>>3))&(128>>(i%8));
+ if(land||(!(i%10)&&!(j%3))||!(j%10)){
+ let a=(89-j*2)*D;points.push([(2*i-151)*D,Math.cos(a),-Math.sin(a),land])
+ }}
+ c.setTransform(2,0,0,2,490,270)
+ }
+ c.clearRect(-245,-135,490,270);
+ let g=c.createRadialGradient(-42,-49,4,0,0,108);
+ ['#11678e','#063050','#021628','#39cfff'].forEach((v,i)=>g.addColorStop([0,.53,.96,1][i],v));
+ c.shadowColor='#13bcff';c.shadowBlur=36;c.fillStyle=g;c.beginPath();c.arc(0,0,108,0,7);c.fill();c.shadowBlur=0;
+ for(let [a,r,y,l] of points){a+=t*.003;let z=r*Math.cos(a);if(z<0)continue;c.fillStyle=l?'#76e5ff':'#23618a';let w=l?2.1:.9;c.fillRect(106*r*Math.sin(a)-w/2,106*(y*.97+z*.243)-w/2,w,w)}
+ ;['Sensores','Automação','Robótica','Gestão'].forEach((label,i)=>{
+ let s=i%2?1:-1,h=i<2?-1:1,x=s*(i<2?34:54),y=h*(i<2?32:46),u=s*145,v=h*66;
+ c.strokeStyle='#ffc052';c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(s*98,h*119,u,v);c.stroke();
+ let f=(t/105+i*.25)%1,b=1-f;
+ c.fillStyle='#ffca57';for(let [X,Y] of [[x,y],[u,v],[b*b*x+2*b*f*s*98+f*f*u,b*b*y+2*b*f*h*119+f*f*v]]){c.shadowBlur=14;c.shadowColor='#ffb323';c.beginPath();c.arc(X,Y,3.6,0,7);c.fill()}c.shadowBlur=0;c.fillStyle='#e0f6ff';c.font='600 15px system-ui';c.textAlign=s>0?'left':'right';c.fillText(label,u+s*10,v+5)
+ });
+ if(!paused)id=setTimeout(()=>{t++;draw()},40)
+}
+function sync(){clearTimeout(id);btn.textContent=paused?'Iniciar animação':'Pausar animação';if(box.offsetWidth&&!document.hidden&&box.getBoundingClientRect().bottom>0)draw()}
+btn.onclick=()=>{paused=!paused;sync()};new IntersectionObserver(sync).observe(box);document.addEventListener('visibilitychange',sync);sync()
+})();
+</script>
 <div class="jr-credibilidade" aria-label="Trajetória e experiência da Eletromecânica JR"><div class="jr-cred-wrap"><div class="jr-cred-item"><strong class="jr-cred-num"><span data-jr-anos-empresa>16</span> ANOS</strong><span class="jr-cred-desc">Como empresa<small>Desde 2010</small></span></div><span class="jr-cred-divider" aria-hidden="true"></span><div class="jr-cred-item"><strong class="jr-cred-num"><span data-jr-anos-profissao>26</span> ANOS</strong><span class="jr-cred-desc">De experiência profissional<small>Trajetória desde 2000</small></span></div></div></div>
 
   <main id="conteudo">
