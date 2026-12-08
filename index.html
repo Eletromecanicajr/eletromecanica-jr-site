@@ -346,12 +346,12 @@
 #jrPlanet canvas{width:min(42vw,490px);height:auto}
 #jrPlanet strong{display:block;font:800 clamp(30px,3vw,52px)/1.12 system-ui;letter-spacing:-.04em}
 #jrPlanet p{font:500 17px/1.5 system-ui;max-width:440px;margin:12px 0;color:#d4edff}
-#jrPlanet button{background:transparent;border:0;color:#94dfff;cursor:pointer;padding:5px}
+
 }</style>
-<div id="jrPlanet"><canvas width="980" height="540" aria-label="Terra conectada por sensores, automação, robótica e gestão"></canvas><div><strong>Chega de <span style="color:#ffbf42">mais do mesmo.</span></strong><p>A JR conecta máquinas, sensores e sistemas de gestão para sua equipe antecipar falhas e reduzir paradas na produção.</p><button type="button">Pausar animação</button></div></div>
+<div id="jrPlanet"><canvas width="980" height="540" aria-label="Terra conectada por sensores, automação, robótica e gestão"></canvas><div><strong>Chega de <span style="color:#ffbf42">mais do mesmo.</span></strong><p>A JR conecta máquinas, sensores e sistemas de gestão para sua equipe antecipar falhas e reduzir paradas na produção.</p></div></div>
 <script>
 (()=>{
-const box=document.querySelector('#jrPlanet'),c=box.querySelector('canvas').getContext('2d'),btn=box.querySelector('button');
+const box=document.querySelector('#jrPlanet'),c=box.querySelector('canvas').getContext('2d');
 let paused=matchMedia('(prefers-reduced-motion:reduce)').matches,id,t=0,points=[];
 function draw(){
  const D=Math.PI/180;
@@ -377,8 +377,8 @@ function draw(){
  });
  if(!paused)id=setTimeout(()=>{t++;draw()},40)
 }
-function sync(){clearTimeout(id);btn.textContent=paused?'Iniciar animação':'Pausar animação';if(box.offsetWidth&&!document.hidden&&box.getBoundingClientRect().bottom>0)draw()}
-btn.onclick=()=>{paused=!paused;sync()};new IntersectionObserver(sync).observe(box);document.addEventListener('visibilitychange',sync);sync()
+function sync(){clearTimeout(id);if(box.offsetWidth&&!document.hidden&&box.getBoundingClientRect().bottom>0)draw()}
+new IntersectionObserver(sync).observe(box);document.addEventListener('visibilitychange',sync);sync()
 })();
 </script>
 <div class="jr-credibilidade" aria-label="Trajetória e experiência da Eletromecânica JR"><div class="jr-cred-wrap"><div class="jr-cred-item"><strong class="jr-cred-num"><span data-jr-anos-empresa>16</span> ANOS</strong><span class="jr-cred-desc">Como empresa<small>Desde 2010</small></span></div><span class="jr-cred-divider" aria-hidden="true"></span><div class="jr-cred-item"><strong class="jr-cred-num"><span data-jr-anos-profissao>26</span> ANOS</strong><span class="jr-cred-desc">De experiência profissional<small>Trajetória desde 2000</small></span></div></div></div>
