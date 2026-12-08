@@ -375,17 +375,22 @@ function draw(){
  let g=c.createRadialGradient(-42,-49,4,0,0,108);
  ['#11678e','#063050','#021628','#39cfff'].forEach((v,i)=>g.addColorStop([0,.53,.96,1][i],v));
  c.shadowColor='#13bcff';c.shadowBlur=36;c.fillStyle=g;c.beginPath();c.arc(0,0,108,0,7);c.fill();c.shadowBlur=0;
- for(let [a,r,y,l] of points){a+=t*.003;let z=r*Math.cos(a);if(z<0)continue;c.fillStyle=l?'#76e5ff':'#23618a';let w=l?2.1:.9;c.fillRect(106*r*Math.sin(a)-w/2,106*(y*.97+z*.243)-w/2,w,w)}
+ for(let [a,r,y,l] of points){a+=t*.012;let z=r*Math.cos(a);if(z<0)continue;c.fillStyle=l?'#76e5ff':'#23618a';let w=l?2.1:.9;c.fillRect(106*r*Math.sin(a)-w/2,106*(y*.97+z*.243)-w/2,w,w)}
  ;['Sensores','Automação','Robótica','Gestão'].forEach((label,i)=>{
  let s=i%2?1:-1,h=i<2?-1:1,x=s*(i<2?34:54),y=h*(i<2?32:46),u=s*145,v=h*66;
  c.strokeStyle='#ffc052';c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(s*98,h*119,u,v);c.stroke();
  let f=(t/105+i*.25)%1,b=1-f;
  c.fillStyle='#ffca57';for(let [X,Y] of [[x,y],[u,v],[b*b*x+2*b*f*s*98+f*f*u,b*b*y+2*b*f*h*119+f*f*v]]){c.shadowBlur=14;c.shadowColor='#ffb323';c.beginPath();c.arc(X,Y,3.6,0,7);c.fill()}c.shadowBlur=0;c.fillStyle='#e0f6ff';c.font='600 15px system-ui';c.textAlign=s>0?'left':'right';c.fillText(label,u+s*10,v+5)
  });
- id=setTimeout(()=>{t++;draw()},40)
+ }
+let last=-100;
+function frame(now){
+ id=requestAnimationFrame(frame);
+ if(now-last<32||!box.offsetWidth)return;
+ last=now;t=now/40;draw();
 }
-function sync(){clearTimeout(id);if(box.offsetWidth&&!document.hidden)draw()}
-new ResizeObserver(sync).observe(box);document.addEventListener('visibilitychange',sync);sync()
+function sync(){cancelAnimationFrame(id);last=-100;id=requestAnimationFrame(frame)}
+window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',sync);sync()
 })();
 </script>
 <div class="jr-credibilidade" aria-label="Trajetória e experiência da Eletromecânica JR"><div class="jr-cred-wrap"><div class="jr-cred-item"><strong class="jr-cred-num"><span data-jr-anos-empresa>16</span> ANOS</strong><span class="jr-cred-desc">Como empresa<small>Desde 2010</small></span></div><span class="jr-cred-divider" aria-hidden="true"></span><div class="jr-cred-item"><strong class="jr-cred-num"><span data-jr-anos-profissao>26</span> ANOS</strong><span class="jr-cred-desc">De experiência profissional<small>Trajetória desde 2000</small></span></div></div></div>
