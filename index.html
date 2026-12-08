@@ -12,7 +12,7 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload' && history.sta
 <!-- JR: abertura da página inicial no topo em dispositivos móveis -->
 <script id="jr-mobile-initial-top">
 (function(){
-  if(location.hash || !window.matchMedia('(max-width: 900px), (pointer: coarse) and (hover: none)').matches) return;
+  if(location.hash || (performance.getEntriesByType('navigation')[0]?.type!=='reload' && !window.matchMedia('(max-width: 900px), (pointer: coarse) and (hover: none)').matches)) return;
   var nav=performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
   if(nav && nav.type==='back_forward') return;
   var root=document.documentElement, active=true, raf=0, timer=0;
