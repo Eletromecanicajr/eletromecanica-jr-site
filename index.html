@@ -716,5 +716,14 @@ e.preventDefault();e.stopImmediatePropagation();history.pushState({jrVisit:a.hre
 },true);
 addEventListener('popstate',e=>e.state?.jrVisit?show(e.state.jrVisit):close());
 frame.onload=()=>{try{const u=new URL(frame.contentWindow.location.href);if(u.origin===location.origin&&['/','/index.html'].includes(u.pathname)){back.click();if(u.hash)document.getElementById(u.hash.slice(1))?.scrollIntoView()}}catch{}};
-if(history.state?.jrVisit)show(history.state.jrVisit)
+// A atualização da página principal deve descartar o portal da visita anterior.
+if(history.state?.jrVisit){
+ const nav=performance.getEntriesByType('navigation')[0];
+ if(nav?.type==='back_forward')show(history.state.jrVisit);
+ else {
+  const state={...history.state};
+  delete state.jrVisit;
+  history.replaceState(state,'',location.href);
+ }
+}
 })();</script></body></html>
