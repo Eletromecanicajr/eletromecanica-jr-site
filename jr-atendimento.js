@@ -153,3 +153,23 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mostrarPrecoClimatizacao, {once: true});
   else mostrarPrecoClimatizacao();
 })();
+
+;(()=>{
+function place(){
+ const p=document.getElementById('jrPlanet'),a=document.querySelector('.jr-plantao-home-copy'),s=document.querySelector('.jr-plantao-home');
+ if(!p||!a||!s)return;
+ p.removeAttribute('style');
+ if(!p.offsetWidth)return;
+ const b=a.getBoundingClientRect(),h=s.getBoundingClientRect(),space=b.top-h.top;
+ if(space<195||b.width<480)return;
+ if(getComputedStyle(s).position==='static')s.style.position='relative';
+ if(p.parentElement!==s)s.append(p);
+ p.style.cssText='position:absolute;z-index:3;left:'+(b.left-h.left)+'px;top:8px;width:'+b.width+'px;height:'+(space-18)+'px;gap:12px';
+}
+function init(){
+ if(!document.getElementById('jrPlanet'))return;
+ const css=document.createElement('style');css.textContent='.jr-plantao-home #jrPlanet canvas{width:49%;max-height:100%;object-fit:contain}.jr-plantao-home #jrPlanet strong{font-size:clamp(23px,1.85vw,31px)}.jr-plantao-home #jrPlanet p{font:14px/1.38 system-ui;margin:7px 0}.jr-plantao-home #jrPlanet button{font-size:12px}';document.head.append(css);
+ place();addEventListener('resize',place);addEventListener('load',place);new ResizeObserver(place).observe(document.body);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
