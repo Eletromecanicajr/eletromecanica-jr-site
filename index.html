@@ -656,9 +656,9 @@ if(self!==top||!document.querySelector('#jr-radio-play'))return;
 const audio=document.querySelector('#jr-radio-audio'),play=document.querySelector('#jr-radio-play');
 const box=document.createElement('dialog');
 box.setAttribute('aria-label','Navegação JR');
-box.innerHTML='<style>#jrVisit[open]{display:flex;flex-direction:column;position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#071c33;color:white}#jrVisit nav{position:static;display:flex;align-items:center;justify-content:space-between;padding:5px 9px;gap:5px;background:#071c33}#jrVisit button,#jrVisit a{font:600 14px system-ui;color:white;background:#103457;border:1px solid #578ab0;border-radius:12px;padding:9px;min-height:44px;cursor:pointer}#jrVisit button[aria-pressed=true]{color:#7affcf;border-color:#47dbac}#jrVisit iframe{flex:1;width:100%;border:none;background:white}html:has(#jrVisit[open]){overflow:hidden}</style><nav><button>← Menu JR</button><button aria-live="polite"></button><a target="_blank" rel="noopener">Abrir à parte ↗</a></nav><iframe title="Página da Eletromecânica JR" allow="fullscreen; geolocation"></iframe>';
+box.innerHTML='<style>#jrVisit[open]{display:flex;flex-direction:column;position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:#071c33;color:white}#jrVisit nav{position:static;display:flex;align-items:center;justify-content:space-between;padding:5px 9px;gap:5px;background:#071c33}@media(min-width:440px){#jrVisit nav{display:grid;grid-template-columns:1fr auto 1fr}#jrVisit button:first-child{justify-self:start}}#jrVisit button{font:600 14px system-ui;color:white;background:#103457;border:1px solid #578ab0;border-radius:12px;padding:9px;min-height:44px;cursor:pointer}#jrVisit button[aria-pressed=true]{color:#7affcf;border-color:#47dbac}#jrVisit iframe{flex:1;width:100%;border:none;background:white}html:has(#jrVisit[open]){overflow:hidden}</style><nav><button>← Menu JR</button><button aria-live="polite"></button></nav><iframe title="Página da Eletromecânica JR" allow="fullscreen; geolocation"></iframe>';
 box.id='jrVisit';document.body.append(box);
-const [back,toggle]=box.querySelectorAll('button'),frame=box.querySelector('iframe'),link=box.querySelector('a');
+const [back,toggle]=box.querySelectorAll('button'),frame=box.querySelector('iframe');
 function sync(){const on=!audio.paused&&!audio.error;toggle.textContent=on?'■ Desligar rádio':'▶ Ligar rádio';toggle.setAttribute('aria-pressed',String(on));toggle.title=document.querySelector('#jr-radio-status').textContent}
 for(const ev of ['play','playing','pause','error','emptied'])audio.addEventListener(ev,sync);
 toggle.onclick=()=>{play.click();sync()};
@@ -667,7 +667,7 @@ back.onclick=()=>{close();if(history.state?.jrVisit)history.back()};
 box.oncancel=e=>{e.preventDefault();back.click()};
 const portals=['https://industria-jr-mt.heartykazoo32.chatgpt.site','https://jr-portal-residencial-predial.heartykazoo32.chatgpt.site'];
 function allowed(u){return portals.includes(u.origin)||u.origin===location.origin&&/\.html$/i.test(u.pathname)&&u.pathname!='/index.html'}
-function show(url){const u=new URL(url,location.href);if(!allowed(u))return;if(portals.includes(u.origin)&&!u.search)u.search='?v=4';link.href=u.href;frame.src=u.href;sync();if(!box.open)box.showModal()}
+function show(url){const u=new URL(url,location.href);if(!allowed(u))return;if(portals.includes(u.origin)&&!u.search)u.search='?v=4';frame.src=u.href;sync();if(!box.open)box.showModal()}
 document.addEventListener('click',e=>{
 const a=e.target.closest('a[href]');if(!a||box.contains(a)||a.download||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
 if(!allowed(new URL(a.href)))return;
