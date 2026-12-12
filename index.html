@@ -627,7 +627,8 @@ if ('IntersectionObserver' in window) {
 
 <script>/* JR: indicadores institucionais — contagem suave em todos os dispositivos. */
 (function(){
-  var y=new Date().getFullYear(), duration=6000;
+  var desktop=!!document.querySelector('.jr-header-years .jr-cred-wrap');
+  var y=new Date().getFullYear(), duration=desktop ? 12000 : 6000;
   var items=[];
   document.querySelectorAll('[data-jr-anos-empresa]').forEach(function(el){items.push({el:el,target:Math.max(0,y-2010)})});
   document.querySelectorAll('[data-jr-anos-profissao]').forEach(function(el){items.push({el:el,target:Math.max(0,y-2000)})});
@@ -635,12 +636,22 @@ if ('IntersectionObserver' in window) {
   function finish(){items.forEach(function(item){item.el.textContent=item.target})}
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.requestAnimationFrame){finish();return;}
   items.forEach(function(item){item.el.textContent='0'});
-  var start=null;
+  var start=null,hiddenAt=null;
+  function visibility(){
+    if(document.hidden)hiddenAt=performance.now();
+    else if(start!==null && hiddenAt!==null)start+=performance.now()-hiddenAt;
+  }
+  if(desktop)document.addEventListener('visibilitychange',visibility);
   function tick(now){
+    if(desktop && document.hidden){window.requestAnimationFrame(tick);return;}
     if(start===null)start=now;
-    var progress=Math.min(1,(now-start)/duration);
+    var progress=Math.max(0,Math.min(1,(now-start)/duration));
     items.forEach(function(item){item.el.textContent=Math.floor(item.target*progress)});
-    if(progress<1)window.requestAnimationFrame(tick);else finish();
+    if(progress<1)window.requestAnimationFrame(tick);
+    else {
+      if(desktop)document.removeEventListener('visibilitychange',visibility);
+      finish();
+    }
   }
   window.requestAnimationFrame(tick);
 })();</script>
