@@ -221,8 +221,7 @@ jobs:
             else if(mobile.addListener)mobile.addListener(place);
           })();
           </script>"""
-          assert 'jr-atendimento.js?v=20261125-gaveta2' in s
-          s = s.replace('jr-atendimento.js?v=20261125-gaveta2','jr-atendimento.js?v=20261127-contadores4',1)
+          assert 'jr-atendimento.js?v=' in s
           s = s.replace('/mapa-atuacao-jr.svg','/mapa-atuacao-jr.svg?v=20261127-pulsos4')
           s = s.replace('/circuito-timbrado-jr.svg','/circuito-timbrado-jr.svg?v=20261127-luzes4')
           assert '</head>' in s and '</body>' in s and 'class="jr-credibilidade"' in s
