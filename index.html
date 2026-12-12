@@ -353,11 +353,13 @@ if(performance.getEntriesByType('navigation')[0]?.type==='reload' && history.sta
 @media(min-width:1024px) and (hover:hover) and (pointer:fine){
 #jrPlanet{display:flex;align-items:center;justify-content:center;gap:3vw;position:relative;margin:auto;width:88%;color:white;text-align:left}
 #jrPlanet canvas{width:min(42vw,490px);height:auto}
+#jrPlanet>div{max-width:490px;padding:14px 0}
+#jrPlanet .jr-renovar{font:700 clamp(17px,1.45vw,22px)/1.3 system-ui;color:#72e3ff;text-shadow:0 0 12px #00afff66;text-wrap:balance}
 #jrPlanet strong{display:block;font:800 clamp(30px,3vw,52px)/1.12 system-ui;letter-spacing:-.04em}
 #jrPlanet p{font:500 17px/1.5 system-ui;max-width:440px;margin:12px 0;color:#d4edff}
 
 }</style>
-<div id="jrPlanet"><canvas width="980" height="540" aria-label="Terra conectada por sensores, automação, robótica e gestão"></canvas><div><strong>Chega de <span style="color:#ffbf42">mais do mesmo.</span></strong><p>A JR conecta máquinas, sensores e sistemas de gestão para sua equipe antecipar falhas e reduzir paradas na produção.</p></div></div>
+<div id="jrPlanet"><canvas width="980" height="540" aria-label="Terra conectada por sensores, automação, robótica e gestão"></canvas><div><strong>Chega do mesmo. <span style="color:#ffbf42;display:inline-block">E dos mesmos.</span></strong><p>Buscamos tecnologias em todo o planeta para entregar soluções mais eficientes, com custos muito abaixo dos convencionais.</p><div class="jr-renovar">Tudo envelhece. É hora de renovar.</div></div></div>
 <script>
 (()=>{
 let c;
