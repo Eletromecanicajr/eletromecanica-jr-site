@@ -412,6 +412,37 @@ start();
 </script>
 <div class="jr-credibilidade" aria-label="Trajetória e experiência da Eletromecânica JR"><div class="jr-cred-wrap"><div class="jr-cred-item"><strong class="jr-cred-num"><span data-jr-anos-empresa>16</span> ANOS</strong><span class="jr-cred-desc">Como empresa<small>Desde 2010</small></span></div><span class="jr-cred-divider" aria-hidden="true"></span><div class="jr-cred-item"><strong class="jr-cred-num"><span data-jr-anos-profissao>26</span> ANOS</strong><span class="jr-cred-desc">De experiência profissional<small>Trajetória desde 2000</small></span></div></div></div>
 
+<style>
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
+.header-inner>.jr-credibilidade{grid-column:2;grid-row:1;flex:1;min-width:0;background:transparent;border:0;container-type:inline-size}
+.header-inner>.jr-credibilidade .jr-cred-wrap{padding:0;gap:clamp(9px,3cqw,26px);flex-wrap:nowrap}
+.header-inner>.jr-credibilidade .jr-cred-num{font-size:clamp(22px,5cqw,39px);font-variant-numeric:tabular-nums}
+.header-inner>.jr-credibilidade .jr-cred-desc{font-size:clamp(11px,1.7cqw,13px)}
+@container(max-width:630px){
+.header-inner>.jr-credibilidade .jr-cred-item{flex-direction:column;gap:2px;text-align:center}
+.header-inner>.jr-credibilidade .jr-cred-desc small{font-size:10px}
+}
+}
+@media(min-width:1401px) and (hover:hover) and (pointer:fine){
+.site-header .header-inner{grid-template-columns:auto minmax(0,1fr) auto}
+.site-header .header-inner>.header-cta{grid-column:3}
+}
+</style>
+<script>
+(()=>{
+ const block=document.querySelector('.jr-credibilidade');
+ const quote=document.querySelector('.header-inner>.header-cta');
+ const home=document.createComment('Trajetória JR');
+ block.before(home);
+ const desktop=matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fine)');
+ function positionYears(){
+   if(desktop.matches)quote.before(block);
+   else if(home.nextSibling!==block)home.after(block);
+ }
+ positionYears();
+ desktop.addEventListener('change',positionYears);
+})();
+</script>
   <main id="conteudo">
     <section class="hero" aria-labelledby="hero-title"><div class="hero-mesh" aria-hidden="true"></div><div class="container hero-grid">
       <div class="hero-copy">
