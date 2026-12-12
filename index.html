@@ -634,24 +634,52 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('[data-jr-anos-profissao]').forEach(function(el){items.push({el:el,target:Math.max(0,y-2000)})});
   if(!items.length)return;
   function finish(){items.forEach(function(item){item.el.textContent=item.target})}
+  if(desktop){
+    // No PC, atualizar somente os números, sem transições de movimento.
+    var timer, since, elapsed=0;
+    function step(){
+      var ms=elapsed+performance.now()-since;
+      if(ms>=duration){finish();return;}
+      var next=duration;
+      items.forEach(function(item){
+        var n=Math.floor(item.target*ms/duration);
+        if(item.el.textContent!==String(n))item.el.textContent=n;
+        if(item.target)next=Math.min(next,(n+1)*duration/item.target);
+      });
+      timer=setTimeout(step,Math.max(1,Math.ceil(next-ms)));
+    }
+    function resume(){
+      if(document.hidden)return;
+      since=performance.now();
+      step();
+    }
+    function restart(){
+      clearTimeout(timer);
+      elapsed=0;
+      resume();
+    }
+    document.addEventListener('visibilitychange',function(){
+      clearTimeout(timer);
+      if(document.hidden){
+        if(since!=null)elapsed+=performance.now()-since;
+        since=null;
+      }else resume();
+    });
+    window.addEventListener('pageshow',function(event){
+      if(event.persisted)restart();
+    });
+    restart();
+    return;
+  }
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.requestAnimationFrame){finish();return;}
   items.forEach(function(item){item.el.textContent='0'});
-  var start=null,hiddenAt=null;
-  function visibility(){
-    if(document.hidden)hiddenAt=performance.now();
-    else if(start!==null && hiddenAt!==null)start+=performance.now()-hiddenAt;
-  }
-  if(desktop)document.addEventListener('visibilitychange',visibility);
+  var start=null;
   function tick(now){
-    if(desktop && document.hidden){window.requestAnimationFrame(tick);return;}
     if(start===null)start=now;
     var progress=Math.max(0,Math.min(1,(now-start)/duration));
     items.forEach(function(item){item.el.textContent=Math.floor(item.target*progress)});
     if(progress<1)window.requestAnimationFrame(tick);
-    else {
-      if(desktop)document.removeEventListener('visibilitychange',visibility);
-      finish();
-    }
+    else finish();
   }
   window.requestAnimationFrame(tick);
 })();</script>
