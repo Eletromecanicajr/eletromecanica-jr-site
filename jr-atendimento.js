@@ -74,7 +74,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 function initHome(){
   const actions=document.querySelector(".jr-plantao-home-actions");
   const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
-  const counters=[...document.querySelectorAll("[data-jr-anos-empresa],[data-jr-anos-profissao]")];
+  // No cabeçalho do PC, a página já controla a contagem de 12 segundos.
+  const counters=[...document.querySelectorAll("[data-jr-anos-empresa],[data-jr-anos-profissao]")]
+    .filter(el=>!el.closest(".jr-header-years"));
   function count(el){
     const end=Number(el.textContent.trim());
     if(!Number.isFinite(end)||end<0||reduce.matches)return;
